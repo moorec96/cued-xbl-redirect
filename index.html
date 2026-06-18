@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Xbox Authentication</title>
+    <script>
+        // Immediately forward the OpenXBL (xbl.io) auth callback to the
+        // Cued app. This page exists only because OpenXBL requires an
+        // https:// redirect URL and can't redirect to a custom scheme.
+        const params = new URLSearchParams(window.location.search);
+        const cuedUrl = 'cued://xbl-auth?' + params.toString();
+        window.location.href = cuedUrl;
+    </script>
+</head>
+<body>
+    <p>Redirecting back to Cued...</p>
+</body>
+</html>
